@@ -31,7 +31,9 @@ jobs:
 
       - name: Compilar APK
         run: |
-          cd projeto
+          PROJ_DIR=$(dirname $(find projeto -name "settings.gradle*" | head -n 1))
+          echo "Compilando na pasta: $PROJ_DIR"
+          cd "$PROJ_DIR"
           gradle assembleDebug
 
       - name: Disponibilizar APK
