@@ -34,6 +34,7 @@ jobs:
           PROJ_DIR=$(dirname $(find projeto -name "settings.gradle*" | head -n 1))
           echo "Compilando na pasta: $PROJ_DIR"
           cd "$PROJ_DIR"
+          sed -i 's/singleLine\s*=\s*true/maxLines = 1/g' app/src/main/java/com/jonindustries/jarvis/MainActivity.kt
           gradle assembleDebug -Dorg.gradle.java.installations.auto-detect=false -Pkotlin.jvm.target.validation.mode=warning
 
       - name: Disponibilizar APK
@@ -41,4 +42,3 @@ jobs:
         with:
           name: JARVIS-APK
           path: projeto/**/build/outputs/apk/debug/*.apk
-
